@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background: linear-gradient(45deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+/* SECTIONS */
+.section{
+    display:none;
+    padding:40px;
+}
+.active{
+    display:block;
+}
+
+/* GAME */
+#gameArea{
+    height:300px;
+    position:relative;
+    border:3px solid white;
+    margin-top:20px;
+}
+.heart{
+    position:absolute;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* LETTER */
+.letter{
+    background:white;
+    color:#ff4d6d;
+    padding:30px;
+    border-radius:20px;
+    max-width:500px;
+    margin:auto;
+}
+
+/* VIDEO */
+video{
+    width:90%;
+    max-width:500px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- GAME -->
+<div id="gameSection" class="section active">
+    <h1>Catch My 10 Hearts to Unlock Love ❤️</h1>
+    <h2>Score: <span id="score">0</span>/10</h2>
+    <div id="gameArea"></div>
+</div>
+
+<!-- LETTER -->
+<div id="letterSection" class="section">
+    <div class="letter">
+        <h2>💌 My Love Letter</h2>
+        <p>
+            Happy Valentine’s Day, sweetie ko...
+
+Alam kong ngayon marami tayong pinagdadaanan at hindi madali ang lahat ng nangyayari sa atin. May mga tampuhan, may mga pagdududa, at may mga pagkakataon na pareho tayong nasasaktan. Pero gusto kong malaman mo na sa kabila ng lahat, nandito pa rin ako — hindi umaalis, hindi sumusuko, at patuloy kang pinipili araw-araw.
+
+Hindi ako magsasawang mahalin ka. Kahit gaano kahirap ang sitwasyon natin, kahit ilang beses pa tayong magka-misunderstanding, ikaw at ikaw pa rin ang gusto kong makasama. Sana magtiwala ka sa’kin, kasi totoo ang sinasabi ko — wala akong ibang iniisip, wala akong ibang tinitingnan, at wala akong ginagawang masama. Ikaw lang ang mahal ko at ikaw lang ang gusto kong makasama sa mga plano ko sa buhay.
+
+Ayokong masira tayo dahil lang sa mga duda at takot. Gusto kong ayusin natin ang lahat, dahan-dahan kung kailangan, basta magkasama tayo. Handa akong makinig, magbago kung may kailangan akong baguhin, at gawin ang lahat para mapatunayan sa’yo na sincere at totoo ang pagmamahal ko.
+
+Sana kahit sa araw na ’to, maramdaman mo kung gaano ka kahalaga sa’kin. Hindi lang ngayon Valentine’s Day, kundi araw-araw kitang pipiliin at mamahalin.
+
+Mahal na mahal kita, palagi. 💕
+        </p>
+        <br>
+        <button onclick="showVideo()">▶ Play Surprise</button>
+    </div>
+</div>
+
+<!-- VIDEO SECTION -->
+<div id="videoSection" class="section">
+    <h2>❤️ For You ❤️</h2>
+    <video id="loveVideo" controls autoplay>
+        <!-- PALITAN MO ITO NG VIDEO FILE MO -->
+        <source src="R.mp4" type="video/mp4">
+    </video>
+</div>
+
+<script>
+let score=0;
+
+/* GAME HEARTS */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.classList.add("heart");
+
+    heart.style.left=Math.random()*90+"%";
+    heart.style.top="0px";
+
+    heart.onclick=()=>{
+        score++;
+        document.getElementById("score").innerText=score;
+        heart.remove();
+
+        if(score>=10){
+            finishGame();
+        }
+    };
+
+    document.getElementById("gameArea").appendChild(heart);
+
+    let fall=setInterval(()=>{
+        heart.style.top=heart.offsetTop+5+"px";
+        if(heart.offsetTop>260){
+            heart.remove();
+            clearInterval(fall);
+        }
+    },30);
+}
+
+setInterval(createHeart,900);
+
+/* GAME COMPLETE */
+function finishGame(){
+    document.getElementById("gameSection").classList.remove("active");
+    document.getElementById("letterSection").classList.add("active");
+}
+
+/* SHOW VIDEO */
+function showVideo(){
+    document.getElementById("letterSection").classList.remove("active");
+    document.getElementById("videoSection").classList.add("active");
+
+    document.getElementById("loveVideo").play();
+}
+</script>
+
+</body>
+</html>
